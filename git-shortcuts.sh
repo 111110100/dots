@@ -27,3 +27,5 @@ git config --global alias.pr '!git push -u origin $(git branch --show-current)'
 git config --global alias.pr-fetch '!f() { git fetch origin pull/$1/head:pr-$1 && git checkout pr-$1; }; f'
 git config --global alias.pr-clean '!git branch | grep "pr-" | xargs -r git branch -D'
 
+# --- List aliases ---
+git config --global alias.aliases '!git config --get-regexp "^alias\." | sed -e "s/^alias\.//" -e "s/ /\t= /" | column -t -s $'\''\t'\'''
